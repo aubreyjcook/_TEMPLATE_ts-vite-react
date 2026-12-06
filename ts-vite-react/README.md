@@ -1,6 +1,10 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite + Tailwind CSS
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This template provides a minimal setup to get React working in Vite with HMR, Tailwind CSS, and some Oxlint rules.
+
+## Tailwind CSS
+
+Styling is done with [Tailwind CSS](https://tailwindcss.com/) v4 through the official [`@tailwindcss/vite`](https://tailwindcss.com/docs/installation/using-vite) plugin, so no PostCSS config is needed. Design tokens are defined under `@theme` in [`src/index.css`](src/index.css), and utility classes are used directly in [`src/App.tsx`](src/App.tsx).
 
 Currently, two official plugins are available:
 
