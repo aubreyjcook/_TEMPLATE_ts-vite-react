@@ -1,170 +1,117 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import Footer from './components/Footer'
+import Header from './components/Header'
 
-const linkClasses =
-  'flex items-center gap-2 rounded-md bg-social-bg px-3 py-1.5 text-base text-text-h transition-shadow duration-300 hover:shadow-hover'
+const features = [
+  {
+    title: 'Responsive',
+    description:
+      'A mobile-first layout that adapts from phone to desktop with Tailwind breakpoints.',
+  },
+  {
+    title: 'Dark mode',
+    description:
+      'Follows your system preference out of the box with Tailwind dark: variants.',
+  },
+  {
+    title: 'Type-safe',
+    description:
+      'React 19 and TypeScript with a small component structure that is easy to extend.',
+  },
+]
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-[1126px] flex-col border-x border-border text-center">
-      <section className="flex grow flex-col items-center justify-center gap-[25px] max-lg:gap-[18px] max-lg:px-5 max-lg:pb-6 max-lg:pt-8">
-        <div className="relative">
-          <img
-            src={heroImg}
-            className="relative z-0"
-            width="170"
-            height="179"
-            alt=""
-          />
-          <img
-            src={reactLogo}
-            className="absolute inset-x-0 top-[34px] z-[1] mx-auto h-7 [transform:perspective(2000px)_rotateZ(300deg)_rotateX(44deg)_rotateY(39deg)_scale(1.4)]"
-            alt="React logo"
-          />
-          <img
-            src={viteLogo}
-            className="absolute inset-x-0 top-[107px] z-0 mx-auto h-[26px] w-auto [transform:perspective(2000px)_rotateZ(300deg)_rotateX(40deg)_rotateY(39deg)_scale(0.8)]"
-            alt="Vite logo"
-          />
-        </div>
+    <div className="flex min-h-svh flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <Header />
 
-        <div>
-          <h1 className="my-8 max-lg:my-5">Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="mb-6 inline-flex cursor-pointer rounded-[5px] border-2 border-transparent bg-accent-bg px-2.5 py-[5px] font-mono text-base text-accent transition-[border-color] duration-300 hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          onClick={() => setCount((count) => count + 1)}
+      <main className="flex-1">
+        {/* Hero */}
+        <section
+          id="home"
+          className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 text-center sm:px-6 sm:py-32"
         >
-          Count is {count}
-        </button>
-      </section>
+          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+            A minimal starting point for your website
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-neutral-600 dark:text-neutral-400">
+            A clean, responsive shell with a header, hero, content sections,
+            and footer — ready to be customized.
+          </p>
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <a
+              href="#contact"
+              className="rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
+            >
+              Get started
+            </a>
+            <a
+              href="#features"
+              className="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
+            >
+              Learn more
+            </a>
+          </div>
+        </section>
 
-      <div className="relative w-full before:absolute before:top-[-4.5px] before:left-0 before:border-[5px] before:border-transparent before:border-l-border before:content-[''] after:absolute after:top-[-4.5px] after:right-0 after:border-[5px] after:border-transparent after:border-r-border after:content-['']" />
+        {/* Features */}
+        <section id="features" className="border-t border-neutral-200 dark:border-neutral-800">
+          <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              What's included
+            </h2>
+            <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
+              The essentials you need to start building, nothing more.
+            </p>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {features.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="rounded-xl border border-neutral-200 p-6 dark:border-neutral-800"
+                >
+                  <h3 className="font-semibold">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section className="flex flex-col border-t border-border text-left max-lg:text-center lg:flex-row">
-        <div className="flex-1 border-border max-lg:border-b max-lg:px-5 max-lg:py-6 lg:border-r lg:p-8">
-          <svg
-            className="mb-4 h-[22px] w-[22px]"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul className="mt-8 flex list-none flex-wrap gap-2 p-0 max-lg:mt-5 max-lg:justify-center">
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={`${linkClasses} max-lg:w-full max-lg:justify-center`}
-                href="https://vite.dev/"
-                target="_blank"
-              >
-                <img className="h-[18px]" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={`${linkClasses} max-lg:w-full max-lg:justify-center`}
-                href="https://react.dev/"
-                target="_blank"
-              >
-                <img className="h-[18px] w-[18px]" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
+        {/* About */}
+        <section id="about" className="border-t border-neutral-200 dark:border-neutral-800">
+          <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">About</h2>
+              <p className="mt-6 text-neutral-600 dark:text-neutral-400">
+                Replace this placeholder copy with your own story. Each section
+                sits in a max-width container with generous vertical rhythm, so
+                content stays readable as you add more of it.
+              </p>
+            </div>
+          </div>
+        </section>
 
-        <div className="flex-1 max-lg:px-5 max-lg:py-6 lg:p-8">
-          <svg
-            className="mb-4 h-[22px] w-[22px]"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul className="mt-8 flex list-none flex-wrap gap-2 p-0 max-lg:mt-5 max-lg:justify-center">
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={linkClasses}
-                href="https://github.com/vitejs/vite"
-                target="_blank"
-              >
-                <svg
-                  className="h-[18px] w-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={linkClasses}
-                href="https://chat.vite.dev/"
-                target="_blank"
-              >
-                <svg
-                  className="h-[18px] w-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={linkClasses}
-                href="https://x.com/vite_js"
-                target="_blank"
-              >
-                <svg
-                  className="h-[18px] w-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li className="max-lg:flex-[1_1_calc(50%_-_8px)]">
-              <a
-                className={linkClasses}
-                href="https://bsky.app/profile/vite.dev"
-                target="_blank"
-              >
-                <svg
-                  className="h-[18px] w-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {/* Contact */}
+        <section id="contact" className="border-t border-neutral-200 dark:border-neutral-800">
+          <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 text-center sm:px-6 sm:py-24">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Get in touch
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-400">
+              Have a question or want to work together? Drop us a line.
+            </p>
+            <a
+              href="mailto:hello@example.com"
+              className="mt-8 inline-flex rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
+            >
+              hello@example.com
+            </a>
+          </div>
+        </section>
+      </main>
 
-      <section className="h-[88px] border-t border-border max-lg:h-12" />
+      <Footer />
     </div>
   )
 }
